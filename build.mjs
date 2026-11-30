@@ -335,6 +335,20 @@ const EDITORIAL_STYLES = `
     border-radius: 4px; overflow-x: auto; font-size: 0.9rem; line-height: 1.55;
   }
   .post-body pre code { background: none; padding: 0; color: inherit; }
+  .post-body .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 2rem 0 !important; }
+  .post-body table {
+    width: 100%; border-collapse: collapse; font-family: "Barlow Condensed", sans-serif;
+    font-size: 1.02rem; line-height: 1.4; min-width: 32rem;
+  }
+  .post-body thead th {
+    background: var(--ink); color: #fff; text-align: left;
+    font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    font-size: 0.85rem; padding: 0.7rem 0.9rem; white-space: nowrap;
+  }
+  .post-body tbody td { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .post-body tbody tr:nth-child(even) { background: var(--paper-soft); }
+  .post-body tbody td:first-child { font-weight: 600; }
+  .post-body tbody td strong { color: var(--red); }
   .post-body img {
     border-radius: 4px; margin: 1.5rem auto;
     box-shadow: 0 6px 24px rgba(0,0,0,0.08);
@@ -575,7 +589,7 @@ async function loadPosts() {
       category: data.category || 'training-tips',
       excerpt: data.excerpt || '',
       author: data.author || 'BUF Personal Training',
-      bodyHtml: marked(content),
+      bodyHtml: marked(content).replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>'),
       bodyMd: content,
       filename: f,
     });
